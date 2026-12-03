@@ -54,7 +54,14 @@ jobs:
 
       - name: Build debug APK
         run: |
-          gradle -p PersianSteganographyAndroid --no-daemon assembleDebug
+           PROJECT_DIR=$(find . -type f -name "settings.gradle" -printf '%h\n' | head -n 1)
+           if [ -z "$PROJECT_DIR" ]; then
+            echo "ERROR: settings.gradle not found"
+            find . -maxdepth 5 -type f | head -n 100
+            exit 1
+            fi
+           echo "Project directory: $PROJECT_DIR"
+           gradle -p "$PROJECT_DIR" --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
