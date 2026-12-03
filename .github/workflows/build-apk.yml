@@ -33,13 +33,24 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           packages: ''
+
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
       - name: Extract Android project
         run: |
-          unzip -q Persian-Steganography-Android-Project.zip -d .
+          echo "Files in repository:"
+          ls -la
+          ZIP_FILE=$(find . -maxdepth 2 -type f -iname "*.zip" | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: ZIP file not found"
+            exit 1
+          fi
+          echo "Found ZIP: $ZIP_FILE"
+          unzip -q "$ZIP_FILE" -d .
+          ls -la
 
       - name: Build debug APK
         run: |
