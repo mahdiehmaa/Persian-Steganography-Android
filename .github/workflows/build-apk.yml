@@ -41,7 +41,7 @@ jobs:
         run: |
           unzip -q Persian-Steganography-Android-Project.zip -d .
 
-      - name: Build debug APK
+            - name: Build debug APK
         run: |
           gradle -p PersianSteganographyAndroid --no-daemon assembleDebug
 
@@ -51,4 +51,3 @@ jobs:
           name: Persian-Steganography-debug-apk
           path: PersianSteganographyAndroid/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-```
