@@ -36,12 +36,11 @@ jobs:
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-36" "build-tools;36.0.0"
-
       - name: Extract Android project
         run: |
           unzip -q Persian-Steganography-Android-Project.zip -d .
 
-            - name: Build debug APK
+      - name: Build debug APK
         run: |
           gradle -p PersianSteganographyAndroid --no-daemon assembleDebug
 
